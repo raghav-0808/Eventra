@@ -4,7 +4,8 @@ import { BrandMark } from '../common/index.js';
 const PLATFORM_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Explore Events', to: '/events' },
-  { label: 'Host an Event', to: '/organizer/register' },
+  { label: 'Sign In', to: '/login' },
+  { label: 'Create Account', to: '/register' },
   { label: 'UI Kit', to: '/ui-kit' },
 ];
 

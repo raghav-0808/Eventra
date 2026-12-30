@@ -76,17 +76,23 @@ export default function OrganizerRegisterPage() {
                 </select>
               </div>
 
-              <div className="pt-2">
+              <div className="space-y-3 pt-2">
+                <Link
+                  to="/register?role=organizer"
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#B6FF00] bg-[#B6FF00] px-6 text-sm font-semibold text-[#080808] transition-all duration-200 hover:bg-[#C6FF33] hover:shadow-[var(--shadow-glow-lime)]"
+                >
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  Create Organizer Account
+                </Link>
                 <Button
                   type="button"
-                  variant="primary"
-                  size="lg"
+                  variant="secondary"
+                  size="md"
                   fullWidth
-                  leftIcon={Sparkles}
                   disabled
-                  title="Organizer registration backend will be connected in the next phase"
+                  title="Club verification workflow will be connected in the next phase"
                 >
-                  Submit Registration (Coming Next)
+                  Request Club Verification (Next Phase)
                 </Button>
               </div>
             </form>
