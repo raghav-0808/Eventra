@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Eventra Black + Neon Palette */
+  --color-eventra-bg: #080808;
+  --color-eventra-bg-secondary: #101010;
+  --color-eventra-card: #171717;
+  --color-eventra-elevated: #202020;
+  --color-eventra-primary: #b6ff00;
+  --color-eventra-primary-hover: #c5ff33;
+  --color-eventra-secondary: #00e5ff;
+  --color-eventra-ink: #ffffff;
+  --color-eventra-ink-secondary: #a3a3a3;
+  --color-eventra-border: #303030;
+  --color-eventra-error: #ff3864;
+  --color-eventra-success: #b6ff00;
+
+  /* Typography */
+  --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Elevation & Subtle Neon Glows */
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03), 0 14px 36px -20px rgba(0, 0, 0, 0.85);
+  --shadow-card-hover: 0 0 0 1px rgba(182, 255, 0, 0.35), 0 14px 38px -18px rgba(182, 255, 0, 0.18), 0 8px 24px -10px rgba(0, 0, 0, 0.9);
+  --shadow-search: 0 18px 44px -22px rgba(0, 0, 0, 0.95), 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-pass: 0 32px 72px -24px rgba(0, 0, 0, 0.95), 0 0 42px -24px rgba(182, 255, 0, 0.22);
+  --shadow-glow-lime: 0 0 24px -6px rgba(182, 255, 0, 0.55);
+  --shadow-glow-cyan: 0 0 22px -6px rgba(0, 229, 255, 0.45);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    background-color: #080808;
+    color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  select option {
+    background-color: #171717;
+    color: #ffffff;
+  }
+}
+
+/* Restrained atmospheric hero stage spotlight */
+.eventra-hero-wash {
+  background-image:
+    radial-gradient(48% 48% at 78% 22%, rgba(182, 255, 0, 0.07) 0%, transparent 72%),
+    radial-gradient(40% 40% at 14% 12%, rgba(0, 229, 255, 0.05) 0%, transparent 68%);
+}
+
+/* Subtle architectural venue grid */
+.eventra-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Ticket-stub perforation lines */
+.ticket-perforation {
+  background-image: repeating-linear-gradient(
+    to right,
+    #303030 0px,
+    #303030 5px,
+    transparent 5px,
+    transparent 11px
+  );
+  height: 1px;
+}
+
+.ticket-perforation-dark {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(163, 163, 163, 0.28) 0px,
+    rgba(163, 163, 163, 0.28) 6px,
+    transparent 6px,
+    transparent 14px
+  );
+  height: 1px;
+}
+
+/* Dark shimmer loading skeletons */
+@keyframes eventra-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.eventra-skeleton {
+  background: linear-gradient(
+    90deg,
+    #1e1e1e 0%,
+    #2a2a2a 42%,
+    #1e1e1e 84%
+  );
+  background-size: 200% 100%;
+  animation: eventra-shimmer 1.7s ease-in-out infinite;
+}
+
+.eventra-skeleton-tint {
+  background: linear-gradient(
+    90deg,
+    #1a1f10 0%,
+    #242c15 44%,
+    #1a1f10 88%
+  );
+  background-size: 200% 100%;
+  animation: eventra-shimmer 1.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eventra-skeleton,
+  .eventra-skeleton-tint {
+    animation: none;
+  }
+}
