@@ -28,6 +28,14 @@ const normalizeError = (error) => {
     return new ApiError(409, message);
   }
 
+  if (error?.name === 'TokenExpiredError') {
+    return new ApiError(401, 'Authentication token has expired.');
+  }
+
+  if (error?.name === 'JsonWebTokenError') {
+    return new ApiError(401, 'Invalid authentication token.');
+  }
+
   if (error instanceof SyntaxError && error.status === 400 && 'body' in error) {
     return new ApiError(400, 'Malformed JSON request body');
   }
