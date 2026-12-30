@@ -1,3 +1,5 @@
+import { Loader2 } from 'lucide-react';
+
 const VARIANT_CLASSES = {
   primary:
     'bg-[#B6FF00] text-[#080808] font-semibold border border-[#B6FF00] hover:bg-[#C6FF33] hover:shadow-[var(--shadow-glow-lime)] active:bg-[#A6EB00] focus-visible:ring-[#B6FF00]/35',
@@ -31,13 +33,17 @@ export default function Button({
   rightIcon: RightIcon,
   fullWidth = false,
   disabled = false,
+  loading = false,
   className = '',
   ...props
 }) {
+  const iconClass = size === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4';
+
   return (
     <button
       type={type}
-      disabled={disabled}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
       className={[
         'inline-flex shrink-0 items-center justify-center font-medium tracking-[-0.01em] transition-all duration-200',
         'focus:outline-none focus-visible:ring-4',
@@ -49,9 +55,13 @@ export default function Button({
       ].join(' ')}
       {...props}
     >
-      {LeftIcon && <LeftIcon className={size === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4'} aria-hidden="true" />}
+      {loading ? (
+        <Loader2 className={`${iconClass} animate-spin`} aria-hidden="true" />
+      ) : (
+        LeftIcon && <LeftIcon className={iconClass} aria-hidden="true" />
+      )}
       {children}
-      {RightIcon && <RightIcon className={size === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4'} aria-hidden="true" />}
+      {!loading && RightIcon && <RightIcon className={iconClass} aria-hidden="true" />}
     </button>
   );
 }
